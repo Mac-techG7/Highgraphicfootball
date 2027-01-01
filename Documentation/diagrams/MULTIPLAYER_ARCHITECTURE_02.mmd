@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant HN as Host NetSession
+    participant HC as Host UI / Lobby
+    participant CN as Client NetSession
+    participant CU as Client UI
+    HN->>HN: start hotspot (Android bridge) or ask user to enable tethering
+    HN->>HN: read local IPv4, start NGO host (0.0.0.0:7777), start beacon
+    HN->>HC: show PIN, session name, IP, QR
+    CU->>CN: user selects discovered host (or types IP)
+    CN->>HN: NGO connect request → ConnectionApproval (PIN? protocol? capacity?)
+    alt rejected
+        HN-->>CN: NGO approval denied + reason (JoinReject semantics)
+        CN->>CU: show reason (wrong PIN / version / full)
+    else approved
+        HN-->>CN: JoinAccept (team, player, slot, reconnect token, rates)
+        HN-->>CN: MatchConfiguration (reliable) when lobby starts
+        CN->>CN: build ClientWorld, pre-fill SnapshotBuffer
+        HN->>HN: MatchWorld created, lobby → MatchLoading → PreMatch
+        loop every tick while connected
+            CN->>HN: InputBatch (unreliable, 3 records)
+            HN-->>CN: NetworkSnapshot (every 3rd tick)
+        end
+        HN-->>CN: MatchEventBatch on every discrete event (reliable)
+    end

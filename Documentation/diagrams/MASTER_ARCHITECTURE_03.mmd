@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant I as HighGraphicFootball.Input
+    participant C as HighGraphicFootball.Controls
+    participant N as Networking
+    participant S as SimRunner / MatchWorld
+    participant V as Views (Character, Camera, UI)
+    I->>C: latch buttons, sample stick, map to world axes
+    N->>S: (client) apply snapshots, reconcile prediction
+    C->>S: PlayerInput for the next tick
+    S->>S: accumulate time, run 0..4 ticks of 1/60 s
+    S->>S: per tick: inputs → movement → ball → rules → events
+    S->>N: (host) build snapshot every 3rd tick
+    S->>V: IPresentationWorld + interpolation alpha
+    V->>V: set transforms, drive Animator, camera, HUD

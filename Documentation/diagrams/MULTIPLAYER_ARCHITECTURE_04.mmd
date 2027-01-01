@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Connected
+    Connected --> Suspended: NGO OnClientDisconnectCallback (host) / stall (client)
+    Suspended --> Reserved: match in progress, grace 20 s
+    Reserved --> Reconnected: ReconnectRequest with valid token
+    Reserved --> Forfeited: grace expired or DisconnectNotice
+    Suspended --> LeftGracefully: DisconnectNotice before match start
+    Reconnected --> Connected: slot restored, AI hands footballer back
+    Forfeited --> [*]
+    LeftGracefully --> [*]

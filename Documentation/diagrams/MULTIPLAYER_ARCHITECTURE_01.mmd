@@ -1,0 +1,7 @@
+flowchart LR
+    subgraph HOTSPOT["Wi-Fi hotspot LAN (no internet)"]
+        H["Host phone<br/>Player A · Team A<br/>NGO server + client 0<br/>MatchWorld (authoritative)"]
+        C["Client phone<br/>Player B · Team B<br/>NGO client N<br/>ClientWorld (predicted + interpolated)"]
+        H -- "Snapshot 20 Hz (583 B)<br/>MatchEventBatch (reliable)<br/>Pong" --> C
+        C -- "InputBatch 60 Hz (44 B)<br/>ControllerCommand (reliable)<br/>Ping" --> H
+    end

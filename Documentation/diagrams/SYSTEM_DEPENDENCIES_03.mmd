@@ -1,0 +1,8 @@
+flowchart LR
+    TS["Tests.Simulation"] --> SIM["Simulation"]
+    TS --> BALL["BallPhysics"]
+    TS --> AI["FootballAI"]
+    TS --> CTL["Controls"]
+    TN["Tests.Networking"] --> NET["Networking"]
+    TP["Tests.PlayMode"] --> GAME["Game + views"]
+    TE["Tests.Editor"] --> TOOLS["Tools"]

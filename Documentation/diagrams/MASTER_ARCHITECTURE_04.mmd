@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Boot
+    Boot --> MainMenu: config + device tier ready
+    MainMenu --> Lobby: Exhibition / Local multiplayer
+    Lobby --> MatchLoading: MatchConfiguration agreed
+    MatchLoading --> PreMatch: stadium + views bound
+    PreMatch --> InPlay: kick-off
+    InPlay --> Results: FullTime
+    InPlay --> Abandoned: host quit / fatal error
+    Results --> MainMenu
+    Abandoned --> MainMenu

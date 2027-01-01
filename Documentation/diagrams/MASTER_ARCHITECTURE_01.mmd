@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph HOST["Host phone (Player A) — authoritative"]
+        IN["HighGraphicFootball.Input<br/>touch + gamepad"] --> CTL["HighGraphicFootball.Controls<br/>intent → PlayerInput"]
+        CTL --> SIM["HighGraphicFootball.Simulation<br/>MatchWorld · 60 Hz tick"]
+        AI["HighGraphicFootball.FootballAI<br/>decisions → PlayerInput"] --> SIM
+        SIM --> BP["HighGraphicFootball.BallPhysics<br/>240 Hz ball step"]
+        NET["HighGraphicFootball.Networking<br/>session · snapshots · discovery"]
+        SIM -- "NetworkSnapshot 20 Hz<br/>MatchEvents (reliable)" --> NET
+        NET -- "validated PlayerInput (Player B)" --> SIM
+    end
+    NET <-- "UDP over hotspot LAN<br/>inputs 60 Hz · snapshots 20 Hz · pings" --> CNET
+    subgraph CLIENT["Client phone (Player B) — predicts its own footballer only"]
+        CNET["HighGraphicFootball.Networking<br/>input send · reconciliation"] --> CSIM["HighGraphicFootball.Simulation<br/>prediction + interpolated world"]
+        CIN["HighGraphicFootball.Input"] --> CCTL["HighGraphicFootball.Controls"] --> CSIM
+    end
+    SIM --> PW1["IPresentationWorld"]
+    CSIM --> PW2["IPresentationWorld"]
+    PW1 --> VIEW["Views: Character · Graphics · Camera · Audio · UI"]
+    PW2 --> VIEW

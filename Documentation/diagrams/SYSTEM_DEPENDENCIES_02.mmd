@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph P["Producer"]
+        H["Human input<br/>HighGraphicFootball.Input"] --> C["PlayerInput<br/>HighGraphicFootball.Controls"]
+        A["AI decision<br/>HighGraphicFootball.FootballAI"] --> C
+    end
+    C --> W["MatchWorld<br/>HighGraphicFootball.Simulation"]
+    W --> B["BallState<br/>HighGraphicFootball.BallPhysics"]
+    W --> E["MatchEvent<br/>IMatchEventBus"]
+    W --> S["NetworkSnapshot<br/>HighGraphicFootball.Networking (host)"]
+    S --> CW["ClientWorld<br/>HighGraphicFootball.Networking (client)"]
+    W --> PW["IPresentationWorld"]
+    CW --> PW
+    E --> V["Views + UI"]
+    PW --> V

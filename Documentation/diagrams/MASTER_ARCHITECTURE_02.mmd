@@ -1,0 +1,38 @@
+flowchart TB
+    G["HighGraphicFootball.Game<br/>(composition root)"]
+    subgraph VIEWS["Presentation layer — may read Contracts only"]
+        UI["HighGraphicFootball.UI"]
+        PRES["HighGraphicFootball.Presentation"]
+        CAM["HighGraphicFootball.Camera"]
+        AUD["HighGraphicFootball.Audio"]
+        CHR["HighGraphicFootball.Character"]
+        GFX["HighGraphicFootball.Graphics"]
+    end
+    subgraph SERVICES["Service layer"]
+        PLAT["HighGraphicFootball.Platform"]
+        NET["HighGraphicFootball.Networking"]
+        INP["HighGraphicFootball.Input"]
+    end
+    subgraph PURE["Pure simulation layer — engine-free, unit-testable with dotnet"]
+        CTL["HighGraphicFootball.Controls"]
+        AIC["HighGraphicFootball.FootballAI"]
+        SIM["HighGraphicFootball.Simulation"]
+        BALL["HighGraphicFootball.BallPhysics"]
+    end
+    CON["HighGraphicFootball.Contracts<br/>IDs · states · inputs · wire formats · events · interfaces"]
+    G --> VIEWS
+    G --> SERVICES
+    G --> PURE
+    VIEWS --> CON
+    SERVICES --> CON
+    PURE --> CON
+    NET --> SIM
+    AIC --> SIM
+    CTL --> SIM
+    SIM --> BALL
+    INP --> CTL
+    PRES --> CHR
+    PRES --> CAM
+    PRES --> AUD
+    UI --> INP
+    PLAT --> GFX

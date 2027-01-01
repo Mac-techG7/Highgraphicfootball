@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> PreMatch
+    PreMatch --> KickOffSetup
+    KickOffSetup --> KickOff
+    KickOff --> InPlay: ball kicked
+    InPlay --> RestartSetup: out of play / foul / offside
+    InPlay --> GoalCelebration: goal
+    InPlay --> HalfTime: period ends
+    InPlay --> FullTime: final period ends
+    GoalCelebration --> KickOffSetup
+    RestartSetup --> RestartReady: players in position
+    RestartReady --> InPlay: restart taken
+    HalfTime --> KickOffSetup: sides swap
+    InPlay --> Paused: pause
+    Paused --> InPlay: resume
+    FullTime --> [*]

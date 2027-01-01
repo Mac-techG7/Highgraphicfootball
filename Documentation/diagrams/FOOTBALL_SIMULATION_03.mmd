@@ -1,0 +1,5 @@
+flowchart LR
+    PER["Perception<br/>nearest opponents · space · ball trajectory"] --> DEC["DecisionScorer<br/>utility per candidate action"]
+    DEC --> TAC["Team shape<br/>FormationPositioning"]
+    TAC --> STR["AiSteering<br/>AiDecision → PlayerInput"]
+    STR --> SIM["Simulation (as a normal input)"]

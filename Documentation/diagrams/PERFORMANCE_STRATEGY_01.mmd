@@ -1,0 +1,10 @@
+flowchart LR
+    S["Sample every 1 s:<br/>frame time · thermal status · battery"] --> D{"Thermal ≥ moderate<br/>or frame time > budget 110 %"}
+    D -- no --> K["hold"]
+    D -- yes --> R1["step 1: render scale −0.1 (min 0.6)"]
+    R1 --> D2{"still hot after 5 s?"}
+    D2 -- yes --> R2["step 2: shadows 4096→2048, crowd anim states −50 %"]
+    R2 --> D3{"still hot after 5 s?"}
+    D3 -- yes --> R3["step 3: target FPS 60 → 45 → 30"]
+    D3 -- no --> K
+    D2 -- no --> K

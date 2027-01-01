@@ -1,0 +1,8 @@
+flowchart LR
+    BL["Blender 4.5 LTS<br/>ArtSource/Blender/*.blend"] --> EX["Scripted FBX export<br/>Tools/Blender/hgf-export.py"]
+    EX --> IM["Unity import<br/>Assets/HighGraphicFootball/Art/**"]
+    IM --> VAL["HighGraphicFootball.Tests.Editor validators<br/>(scale, rig, LOD chain, tex format)"]
+    TS["Texture sources<br/>ArtSource/TextureSource"] --> TX["Import: ASTC compression<br/>per-platform overrides"]
+    TX --> VAL
+    VAL --> BK["Bake: lightmaps, probes, crowd atlas<br/>HighGraphicFootball.Tools/Editor/Bake"]
+    BK --> BLD["Android build (IL2CPP, ARM64)"]

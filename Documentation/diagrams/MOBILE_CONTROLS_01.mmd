@@ -1,0 +1,7 @@
+flowchart LR
+    HW["Touch hardware<br/>120–240 Hz"] --> IS["Input System events<br/>(poll each frame)"]
+    IS --> LATCH["InputSampler<br/>latch presses · analog value"]
+    LATCH --> MAP["ControlSchemeRunner<br/>camera-relative → world axes<br/>aim assist · charge · buffers"]
+    MAP --> PI["PlayerInput (10 B)<br/>next tick"]
+    PI --> SIM["Simulation tick<br/>≤ 16.7 ms at 60 Hz"]
+    SIM --> VIEW["View + Animator<br/>same frame or next"]

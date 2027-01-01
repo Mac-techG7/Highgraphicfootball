@@ -1,0 +1,68 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.65
+HighGraphicFootball.Contracts self-check
+Runtime: .NET 10.0.16
+
+[1] Wire sizes against budgets
+       snapshot bits=4657 bytes=583  (players=528B ball=23B match=16B header=16B)
+       input batch bytes=44  player input bytes=10
+  ok   snapshot within MaxSnapshotBytes  583 <= 768
+  ok   input batch within MaxInputBatchBytes  44 <= 64
+  ok   NetworkPlayerState is byte aligned  24 bytes
+  ok   NetworkBallState is byte aligned  23 bytes
+
+[2] Bit writer / reader round trip (seeded, 20,000 values)
+  ok   all bit values round trip
+  ok   reader consumed exactly what was written (only byte padding remains)  2 padding bits
+
+[3] PlayerInput round trip and size
+  ok   PlayerInput fields survive serialisation
+  ok   PlayerInput is exactly 10 bytes  10 bytes
+
+[4] PlayerState quantisation round trip
+  ok   NetworkPlayerState serialises to its declared size  24 bytes
+  ok   position error < 1 cm  0.6562069 mm
+  ok   velocity error < 0.05 m/s  0.0004 m/s
+  ok   facing error < 0.02 rad  0.0000 rad
+  ok   enums and flags survive
+  ok   stamina error < 0.3%
+
+[5] BallState quantisation round trip
+  ok   NetworkBallState serialises to its declared size  23 bytes
+  ok   ball position error < 1 cm
+  ok   ball velocity error < 0.05 m/s
+  ok   ball spin error < 0.5 rad/s
+  ok   ball ids survive
+
+[6] Full NetworkSnapshot round trip
+  ok   snapshot header survives
+  ok   match state survives
+  ok   clock error < 0.1 s
+  ok   all 22 player states survive
+  ok   snapshot consumed exactly (only byte padding remains)  7 padding bits
+  ok   written size equals BitLength  583 bytes
+
+[7] Overrun protection
+  ok   writer throws on overflow instead of silently truncating
+  ok   reader throws on overrun
+
+[8] MatchEvent batch round trip
+  ok   events survive  43 bytes
+
+[9] Identifier invariants
+  ok   PlayerId 0..10 home, 11..21 away
+  ok   TeamId.Opponent
+  ok   PlayerId rejects 22
+
+[10] Match clock
+  ok   300 s real time displays 45:00 at default clock scale  45.00 min
+
+[11] Quantisation resolution
+       X: 2.4414434 mm   Y: 1.2970169 mm   Z: 3.6621652 mm
+       velocity: 1.373312 mm/s   yaw: 0.005493248 deg
+
+ALL 32 CHECKS PASSED

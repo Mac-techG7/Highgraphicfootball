@@ -1,0 +1,36 @@
+flowchart TB
+    G["HighGraphicFootball.Game<br/>composition root"]
+    subgraph V["Presentation — reads Contracts only"]
+        direction LR
+        UI["UI"] --> P["Presentation"]
+        P --> CHR["Character"]
+        P --> CAM["Camera"]
+        P --> AUD["Audio"]
+        P --> GFX["Graphics"]
+    end
+    subgraph S["Services"]
+        direction LR
+        PLAT["Platform"]
+        NET["Networking"]
+        INP["Input"]
+    end
+    subgraph Q["Pure simulation — engine-free"]
+        direction LR
+        CTL["Controls"]
+        AI["FootballAI"]
+        SIM["Simulation"]
+        BALL["BallPhysics"]
+    end
+    CON(["Contracts"])
+    G --> V
+    G --> S
+    G --> Q
+    V --> CON
+    S --> CON
+    Q --> CON
+    NET --> SIM
+    AI --> SIM
+    CTL --> SIM
+    SIM --> BALL
+    INP --> CTL
+    PLAT --> GFX

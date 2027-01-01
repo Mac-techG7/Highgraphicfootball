@@ -1,0 +1,13 @@
+{
+    "name": "HighGraphicFootball.Contracts",
+    "rootNamespace": "HighGraphicFootball.Contracts",
+    "references": [
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "noEngineReferences": true,
+    "autoReferenced": false
+}

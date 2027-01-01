@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Standalone compile check for HighGraphicFootball.Contracts.
+    Mirrors Unity's constraints: .NET Standard 2.1 API profile and C# 9.
+    Unity itself is NOT required. Run with:  Tools/ContractCompile/check.sh
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>HighGraphicFootball.Contracts</AssemblyName>
+    <RootNamespace>HighGraphicFootball.Contracts</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Unity.Mathematics needs /unsafe for its own internals (its asmdef sets allowUnsafeCode). HighGraphicFootball.Contracts itself contains no unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!--structs without Equals overrides are intentional in Contracts-->
+    <NoWarn>CS0661;CS0659;CS0414</NoWarn>
+    <MathematicsSourceDir>$(MSBuildThisFileDirectory)lib/Unity.Mathematics-1.3.3/</MathematicsSourceDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../Assets/HighGraphicFootball/Scripts/HighGraphicFootball.Contracts/**/*.cs" Link="Contracts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Unity.Mathematics sources minus the two files that reference UnityEngine. -->
+    <Compile Include="$(MathematicsSourceDir)**/*.cs" Exclude="$(MathematicsSourceDir)math_unity_conversion.cs;$(MathematicsSourceDir)PropertyAttributes.cs" Link="Unity.Mathematics/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

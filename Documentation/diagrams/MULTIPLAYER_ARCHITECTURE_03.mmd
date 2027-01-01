@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant T as Touch / Input
+    participant C as Controls
+    participant P as ClientWorld (prediction)
+    participant S as InputSender
+    participant H as Host InputBuffer
+    T->>C: stick + buttons (render rate)
+    C->>C: latch presses, camera-relative → world axes
+    C->>P: PlayerInput for next tick
+    P->>P: MovementSystem.StepPlayer (same code as host)
+    P->>S: InputRecord{Tick, Input}
+    S->>H: InputBatch [T, T-1, T-2] (unreliable, 60 Hz)
+    S->>S: keep copy in InputHistory (128 ticks)

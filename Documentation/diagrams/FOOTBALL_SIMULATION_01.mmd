@@ -1,0 +1,11 @@
+flowchart LR
+    IN["PlayerInput[22]<br/>(human + AI)"] --> MV["MovementSystem"]
+    MV --> PO["PossessionSystem"]
+    PO --> AC["ActionSystem<br/>pass · shot · tackle · skill"]
+    AC --> BP["BallPhysics ×4 sub-steps"]
+    BP --> RU["RulesSystem / Referee"]
+    RU --> CL["MatchClock"]
+    CL --> ST["StatisticsSystem"]
+    ST --> AN["AnimationStateBuilder"]
+    AN --> RP["ReplayRecorder"]
+    RU -- "MatchEvent" --> BUS["IMatchEventBus"]

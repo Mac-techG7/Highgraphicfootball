@@ -1,0 +1,13 @@
+flowchart TB
+    L1["Layer 1<br/>Chief Architect"] -.-> L2["Layer 2<br/>Core Game & Match Engine"]
+    L2 --> L5["Layer 5<br/>Football Physics"]
+    L2 --> L7["Layer 7<br/>Football Intelligence & Tactical AI"]
+    L2 --> L8["Layer 8<br/>Networking & Multiplayer"]
+    L8 --> L6["Layer 6<br/>Gameplay & Control"]
+    L2 --> L3["Layer 3<br/>3D Graphics & Environment"]
+    L3 --> L4["Layer 4<br/>Character & Animation"]
+    L4 --> L9["Layer 9<br/>Camera, Audio & Presentation"]
+    L6 --> L10["Layer 10<br/>UI/UX & Mobile Interaction"]
+    L9 --> L10
+    L10 --> L11["Layer 11<br/>Performance & Android"]
+    L11 --> L12["Layer 12<br/>QA, Integration & Security"]
