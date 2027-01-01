@@ -1,0 +1,17 @@
+{
+    "name": "HighGraphicFootball.Camera",
+    "rootNamespace": "HighGraphicFootball.Camera",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

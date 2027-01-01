@@ -1,0 +1,24 @@
+{
+    "name": "HighGraphicFootball.Tests.PlayMode",
+    "rootNamespace": "HighGraphicFootball.Tests.PlayMode",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "HighGraphicFootball.Game",
+        "HighGraphicFootball.Character",
+        "HighGraphicFootball.Camera",
+        "HighGraphicFootball.UI",
+        "HighGraphicFootball.Platform"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

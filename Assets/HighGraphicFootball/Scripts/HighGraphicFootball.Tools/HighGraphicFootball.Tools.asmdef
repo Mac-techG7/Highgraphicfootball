@@ -1,0 +1,21 @@
+{
+    "name": "HighGraphicFootball.Tools",
+    "rootNamespace": "HighGraphicFootball.Tools",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "HighGraphicFootball.Graphics",
+        "HighGraphicFootball.Platform",
+        "HighGraphicFootball.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

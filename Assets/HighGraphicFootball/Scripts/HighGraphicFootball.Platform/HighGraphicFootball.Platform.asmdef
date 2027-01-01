@@ -1,0 +1,17 @@
+{
+    "name": "HighGraphicFootball.Platform",
+    "rootNamespace": "HighGraphicFootball.Platform",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "HighGraphicFootball.Graphics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -51,9 +51,40 @@ Also to confirm with the owner: the **Low-tier reference device** that defines "
 
 **Layer 2 — Core Game & Match Engine Engineer**, milestone M1 (ENGINEERING_ROADMAP): create the Unity 6000.3 project from the candidate manifest, create every asmdef from SYSTEM_DEPENDENCIES §1.1, make the contracts compile in the Editor, add the architecture tests of INTEGRATION_RULES §5, implement `GameApp`/`AppFlow`/`GameServices`/`MatchRuntime`/`SimRunner` driving a headless `MatchWorld` with 22 footballers, and stand up CI (EditMode tests + Android build). Spec: ENGINEERING_RESPONSIBILITY_MAP §2.
 
-## 6. Change log
+## 6. Environment & Cloud Build Audit (2027-01-01)
+
+Tools verified in the current AI Studio container:
+
+| Tool | Status | Evidence |
+|---|---|---|
+| `node` / `npm` | **Available** | `node -v` → `v22.24.0` |
+| `python3` / `git` | **Available** | `/usr/bin/python3`, `/usr/bin/git` (workspace is not a `.git` checkout) |
+| Unity Editor (`6000.3.x`) | **Not installed** | `which unity unity-editor` → not found |
+| `.NET SDK 8+` | **Not installed** | `dotnet: not found` (`Tools/ContractCompile/check.sh` could not be re-run here) |
+| Blender | **Not installed** | `which blender` → not found |
+| Java / Gradle / Android SDK / `adb` | **Not installed** | `which java javac gradle adb` → not found |
+
+### What was added & verified in this session
+
+- **M1 Unity foundation scaffolding (unverified inside Unity):**
+  - `Packages/manifest.json` promoted from `Documentation/reference/manifest.unity-6000.3.candidate.json`.
+  - `ProjectSettings/ProjectVersion.txt` pinning `6000.3.0f1` (revision hash must be refreshed on first Unity Editor/CI open).
+  - All **20 `.asmdef` files** under `Assets/HighGraphicFootball/Scripts/` matching `SYSTEM_DEPENDENCIES.md` §1.1 (verified JSON schema, folder=asmdef=rootNamespace, and `noEngineReferences: true` on all 6 pure assemblies via Python script).
+  - `.github/workflows/ci.yml` cloud CI workflow (zero local PC dependency): runs `.NET 8` contract self-check on every push, plus optional `game-ci/unity-test-runner@v4` and `game-ci/unity-builder@v4` Android APK artifact upload when enabled.
+- **Playable 3D Web companion prototype (verified compiled & linted):**
+  - React + TypeScript + Three.js 11v11 football simulation in `src/` porting `SimConstants`, 240 Hz Magnus ball physics, tactical AI, 4 formations, Day/Dusk/Night/Rain lighting, deformable nets, instant slow-motion replays, play-by-play commentary captions, live stats, top player ratings, desktop controls, and toggleable mobile touch joystick/buttons.
+
+### Required to produce the first real Android APK (no local PC needed)
+
+1. Push this repository to a GitHub branch (e.g., `develop`).
+2. Activate a Unity Personal/Pro license file (`.ulf`) and add GitHub repository secrets `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`.
+3. Set repository variable `UNITY_CI_ENABLED = true`.
+4. Implement the C# gameplay/view layers in `Assets/HighGraphicFootball/Scripts/` and create `Boot.unity` + Android PlayerSettings, then run the `Build Android APK (Cloud Runner)` GitHub Actions workflow.
+
+## 7. Change log
 
 | Date | Layer | Change |
 |---|---|---|
 | 2027-01-02 | 1 | Architecture v1.0 published; contracts compile-checked; self-check 32/32 |
 | 2027-01-02 | 1 | Project renamed from the working title "Touchline" to High Graphic Football (ADR-009) at the owner's request; contracts re-verified (32/32) |
+| 2027-01-01 | 1/2/12 | Verified container toolchain; promoted `Packages/manifest.json`, `ProjectSettings/ProjectVersion.txt`, all 20 `.asmdef` files, and `.github/workflows/ci.yml` cloud Android APK pipeline; enhanced live 3D web prototype (away formation selector, play-by-play commentary, top player ratings) |

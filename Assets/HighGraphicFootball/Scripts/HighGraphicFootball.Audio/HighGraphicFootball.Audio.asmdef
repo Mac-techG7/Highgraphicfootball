@@ -1,0 +1,16 @@
+{
+    "name": "HighGraphicFootball.Audio",
+    "rootNamespace": "HighGraphicFootball.Audio",
+    "references": [
+        "HighGraphicFootball.Contracts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

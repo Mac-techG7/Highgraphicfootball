@@ -1,0 +1,26 @@
+{
+    "name": "HighGraphicFootball.Tests.Simulation",
+    "rootNamespace": "HighGraphicFootball.Tests.Simulation",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "HighGraphicFootball.BallPhysics",
+        "HighGraphicFootball.Simulation",
+        "HighGraphicFootball.FootballAI",
+        "HighGraphicFootball.Controls",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

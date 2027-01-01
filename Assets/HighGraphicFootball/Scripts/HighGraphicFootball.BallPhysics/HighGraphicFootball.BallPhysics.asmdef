@@ -1,0 +1,17 @@
+{
+    "name": "HighGraphicFootball.BallPhysics",
+    "rootNamespace": "HighGraphicFootball.BallPhysics",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

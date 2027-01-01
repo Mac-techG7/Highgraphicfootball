@@ -1,0 +1,29 @@
+{
+    "name": "HighGraphicFootball.Game",
+    "rootNamespace": "HighGraphicFootball.Game",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "HighGraphicFootball.BallPhysics",
+        "HighGraphicFootball.Simulation",
+        "HighGraphicFootball.FootballAI",
+        "HighGraphicFootball.Controls",
+        "HighGraphicFootball.Networking",
+        "HighGraphicFootball.Input",
+        "HighGraphicFootball.Character",
+        "HighGraphicFootball.Graphics",
+        "HighGraphicFootball.Camera",
+        "HighGraphicFootball.Audio",
+        "HighGraphicFootball.Presentation",
+        "HighGraphicFootball.UI",
+        "HighGraphicFootball.Platform"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

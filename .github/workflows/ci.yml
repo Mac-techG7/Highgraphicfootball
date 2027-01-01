@@ -1,0 +1,85 @@
+name: High Graphic Football CI
+
+on:
+  push:
+    branches: ["main", "develop", "feat/**"]
+  pull_request:
+    branches: ["main", "develop"]
+  workflow_dispatch:
+    inputs:
+      build_android_apk:
+        description: "Build Android APK via GameCI"
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  contracts-check:
+    name: Contracts Self-Check (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Compile Contracts & Run 32-Assertion Self-Check
+        run: bash Tools/ContractCompile/check.sh
+
+  unity-editmode-tests:
+    name: Unity EditMode & Architecture Tests
+    runs-on: ubuntu-latest
+    needs: contracts-check
+    if: ${{ vars.UNITY_CI_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-EditMode-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-EditMode-
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.0f1
+          testMode: EditMode
+          artifactsPath: artifacts/editmode-results
+
+  android-apk-build:
+    name: Build Android APK (Cloud Runner)
+    runs-on: ubuntu-latest
+    needs: contracts-check
+    if: ${{ vars.UNITY_CI_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/develop') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.0f1
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: HighGraphicFootball
+          buildsPath: build/Android
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HighGraphicFootball-Android-APK
+          path: build/Android/Android/*.apk
+          retention-days: 30

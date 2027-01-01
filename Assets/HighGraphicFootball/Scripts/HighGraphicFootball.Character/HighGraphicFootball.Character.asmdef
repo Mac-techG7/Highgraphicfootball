@@ -1,0 +1,19 @@
+{
+    "name": "HighGraphicFootball.Character",
+    "rootNamespace": "HighGraphicFootball.Character",
+    "references": [
+        "HighGraphicFootball.Contracts",
+        "Unity.Animation.Rigging",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
